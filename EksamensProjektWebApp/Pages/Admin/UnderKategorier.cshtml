@@ -1,0 +1,44 @@
+﻿@page
+@model EksamensProjektWebApp.Pages.Admin.UnderKategorierModel
+
+<h2>Underkategorier</h2>
+
+<form method="post" class="mb-4">
+    <div class="row">
+        <div class="col-md-4">
+            <input asp-for="NyUnderKategori.Navn"
+                   class="form-control"
+                   placeholder="Fx Gymnasium" />
+        </div>
+
+        <div class="col-md-4">
+            <select asp-for="NyUnderKategori.KategoriId"
+                    asp-items="Model.KategoriListe"
+                    class="form-select">
+                <option value="">Vælg kategori</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <button class="btn btn-success w-100">Opret</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Underkategori</th>
+            <th>Kategori</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model.UnderKategorier)
+        {
+            <tr>
+                <td>@u.Navn</td>
+                <td>@u.Kategori?.Navn</td>
+            </tr>
+        }
+    </tbody>
+</table>

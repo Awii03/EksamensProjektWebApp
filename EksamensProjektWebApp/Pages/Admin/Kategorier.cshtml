@@ -1,0 +1,22 @@
+﻿@page
+@model EksamensProjektWebApp.Pages.Admin.KategorierModel
+
+<h2>Kategorier</h2>
+
+<form method="post" class="mb-4">
+    <div class="input-group">
+        <input asp-for="NyKategori.Navn"
+               class="form-control"
+               placeholder="Kategori navn (fx Dansk)" />
+        <button class="btn btn-success">Opret</button>
+    </div>
+</form>
+
+<ul class="list-group">
+    @foreach (var k in Model.Kategorier)
+    {
+        <li class="list-group-item">
+            @k.Navn
+        </li>
+    }
+</ul>

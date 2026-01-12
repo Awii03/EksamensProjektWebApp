@@ -1,0 +1,121 @@
+﻿@page
+@model EksamensProjektWebApp.Pages.ForsideModel
+@{
+    ViewData["Title"] = "Forside";
+}
+
+<div class="container mt-5">
+
+    <!-- HEADER -->
+    <div class="p-5 mb-4 bg-primary text-white rounded-3 shadow text-center">
+        <h1 class="display-5 fw-bold">Velkommen</h1>
+        <p class="fs-5">Administrér opgaver nemt og overskueligt</p>
+    </div>
+
+    @* 🔐 IKKE LOGGET IND *@
+    @if (HttpContext.Session.GetInt32("BrugerId") == null)
+    {
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a asp-page="/Login" class="btn btn-primary btn-lg px-5">
+                Login
+            </a>
+
+            <a asp-page="/OpretBruger" class="btn btn-success btn-lg px-5">
+                Opret Bruger
+            </a>
+        </div>
+    }
+    else
+    {
+        <!-- 🔍 SØGNING -->
+        <form method="get" class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <select asp-for="KategoriId"
+                        asp-items="Model.KategoriListe"
+                        class="form-select"
+                        id="kategoriSearch">
+                    <option value="">Alle fag</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <select asp-for="UnderKategoriId"
+                        class="form-select"
+                        id="underKategoriSearch">
+                    <option value="">Alle niveauer</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100">
+                    Søg
+                </button>
+            </div>
+
+        </form>
+
+        <h3 class="text-center mb-4">Opgaver</h3>
+
+        @if (Model.Opgaver.Any())
+        {
+            <div class="row g-4">
+                @foreach (var opgave in Model.Opgaver)
+                {
+                    <div class="col-md-4">
+                        <div class="card shadow h-100">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">
+                                    @opgave.Titel
+                                </h5>
+
+                                <p class="card-text">
+                                    @opgave.Beskrivelse
+                                </p>
+
+                                <span class="badge bg-info text-dark me-1">
+                                    @opgave.Kategori.Navn
+                                </span>
+
+                                <span class="badge bg-secondary">
+                                    @opgave.UnderKategori.Navn
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-secondary text-center">
+                Ingen opgaver matcher søgningen
+            </div>
+        }
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("kategoriSearch")?.addEventListener("change", function () {
+            const kategoriId = this.value;
+            const underSelect = document.getElementById("underKategoriSearch");
+
+            // Nulstil underkategori
+            underSelect.innerHTML = '<option value="">Alle niveauer</option>';
+
+            if (!kategoriId) return;
+
+            fetch(`/Forside?handler=UnderKategorier&kategoriId=${kategoriId}`)
+                .then(res => res.json())
+                .then(data => {
+                    data.forEach(u => {
+                        const option = document.createElement("option");
+                        option.value = u.id;
+                        option.text = u.navn;
+                        underSelect.appendChild(option);
+                    });
+                });
+        });
+    </script>
+}

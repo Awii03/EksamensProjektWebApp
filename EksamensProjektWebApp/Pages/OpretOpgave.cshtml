@@ -1,0 +1,44 @@
+﻿@page
+@model EksamensProjektWebApp.Pages.OpretOpgaveModel
+
+<h2>Opret Opgave</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label>Titel</label>
+        <input asp-for="Opgave.Titel" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Beskrivelse</label>
+        <textarea asp-for="Opgave.Beskrivelse" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Fag</label>
+        <select asp-for="Opgave.KategoriId"
+                asp-items="Model.KategoriListe"
+                class="form-select">
+            <option value="">Vælg fag</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Uddannelsesniveau</label>
+        <select asp-for="Opgave.UnderKategoriId"
+                asp-items="Model.UnderKategoriListe"
+                class="form-select">
+            <option value="">Vælg niveau</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Upload PDF</label>
+        <input type="file" name="PdfFil" class="form-control" accept=".pdf" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Opret opgave
+    </button>
+</form>

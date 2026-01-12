@@ -1,0 +1,62 @@
+﻿@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - EksamensProjektWebApp</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+</head>
+<body>
+
+    <!-- NAVBAR (kun navigation) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-page="/Forside">
+                EksamensProjekt
+            </a>
+
+            @if (Context.Session.GetInt32("BrugerId") != null)
+            {
+                <div class="ms-auto d-flex gap-2">
+
+                    <a class="btn btn-warning"
+                       asp-page="/OpretOpgave">
+                        Opret Opgave
+                    </a>
+
+                    @if (Context.Session.GetString("ErAdmin") == "True")
+                    {
+                        <a class="btn btn-secondary"
+                           asp-page="/Admin/Kategorier">
+                            Admin
+                        </a>
+                    }
+
+                    <a class="btn btn-danger"
+                       asp-page="/Logout">
+                        Log ud
+                    </a>
+                </div>
+            }
+        </div>
+    </nav>
+
+    <!-- PAGE CONTENT -->
+    <main class="container mt-4">
+        @RenderBody()
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Page-specific scripts -->
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
